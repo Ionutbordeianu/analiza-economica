@@ -1,0 +1,35 @@
+name: Index firme ONRC
+
+# Reconstruiește lunar indexul de căutare după denumire (folderul firme/) din datele deschise ONRC (data.gov.ro).
+# Pornire manuală: tab-ul Actions → „Index firme ONRC” → Run workflow.
+on:
+  schedule:
+    - cron: '23 4 6 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: index-firme
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Construiește indexul
+        run: python3 scripts/build_firme.py
+      - name: Salvează în depozit (doar dacă s-a schimbat)
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898499+github-actions[bot]@users.noreply.github.com"
+          git add -A firme
+          if git diff --cached --quiet; then echo "Indexul nu s-a schimbat."; exit 0; fi
+          git commit -m "Actualizare automată: index firme ONRC ($(date +%Y-%m-%d))"
+          git push

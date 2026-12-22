@@ -8,7 +8,7 @@
 <meta name="referrer" content="no-referrer">
 <title>Verificare & Analiză Economică — firme și PFA</title>
 <meta name="description" content="Instrumente gratuite pentru verificarea firmelor și PFA din România: date ANAF după CUI, analiză financiară din bilanț, calculator taxe PFA, checklist de verificare.">
-<link rel="stylesheet" href="style.css?v=8">
+<link rel="stylesheet" href="style.css?v=9">
 </head>
 <body>
 <header class="top">
@@ -21,6 +21,7 @@
       <a href="#acasa" data-tab="acasa">Acasă</a>
       <a href="#firma" data-tab="firma">Verificare CUI</a>
       <a href="#analiza" data-tab="analiza">Analiză financiară</a>
+      <a href="#compara" data-tab="compara">Comparație firme</a>
       <a href="#sector" data-tab="sector">Sector</a>
       <a href="#fiscal" data-tab="fiscal">Fiscal</a>
       <a href="#pfa" data-tab="pfa">Calculator PFA</a>
@@ -44,6 +45,7 @@
   <div class="cards">
     <a class="card" href="#firma" data-tab="firma"><h3>Verificare după CUI</h3><p>Date ANAF: denumire, adresă, stare (activ / inactiv / radiat), TVA, TVA la încasare, RO e-Factura, cod CAEN.</p></a>
     <a class="card" href="#analiza" data-tab="analiza"><h3>Analiză financiară completă</h3><p>Bilanț F10 și cont de profit și pierdere F20, verificări de coerență, solduri intermediare de gestiune, CAF, bilanț funcțional (FR / NFR / TN), Du Pont, fluxuri de numerar, scoruri Altman, Conan-Holder și Taffler.</p></a>
+    <a class="card" href="#compara" data-tab="compara"><h3>Comparație între firme</h3><p>Până la 8 firme căutate după CUI sau denumire, pe până la 12 exerciții: toți indicatorii publicați de ANAF, indicatori derivați, poziția în sectorul CAEN, verificări de coerență, grafice, surse pentru fiecare cifră și export CSV / JSON pentru audit.</p></a>
     <a class="card" href="#sector" data-tab="sector"><h3>Analiză de sector CAEN</h3><p>Pentru fiecare cod CAEN: bilanțul agregat (active, pasive, capitaluri), venituri și cheltuieli, rezultate, salariați, concentrarea pieței, clase de mărime, evoluția 2024–2025 și distribuția a 28 de indicatori — din bilanțurile tuturor firmelor.</p></a>
     <a class="card" href="#fiscal" data-tab="fiscal"><h3>Modul fiscal 2026</h3><p>PFA vs SRL micro vs impozit pe profit, impozit pe profit cu limite de deductibilitate, plafon TVA, calendar fiscal.</p></a>
     <a class="card" href="#masa" data-tab="masa"><h3>Verificare în masă</h3><p>O listă întreagă de furnizori sau clienți verificată la ANAF dintr-odată, cu export CSV.</p></a>
@@ -118,6 +120,28 @@
     </div>
   </div>
   <div id="finOut"></div>
+</section>
+
+<!-- ================= COMPARAȚIE FIRME ================= -->
+<section id="compara" class="tab" hidden>
+  <h2>Comparație între firme</h2>
+  <p class="lead">Alegeți 2–8 firme după CUI sau denumire și perioada de analiză. Datele se preiau direct de la ANAF (bilanțurile publicate și Registrul TVA), cu sursa fiecărei cifre, verificări de coerență și export pentru dosarul de lucru.</p>
+  <div class="panel noprint">
+    <div class="row">
+      <div class="cmp-search col" style="flex:1;min-width:280px">
+        <label for="cmpQ">CUI (unul sau mai multe, separate prin spațiu sau virgulă) sau denumirea firmei</label>
+        <input id="cmpQ" autocomplete="off" placeholder="ex. 14399840 1590082 sau „dedeman”">
+        <div id="cmpSug" class="sugg" hidden></div>
+      </div>
+      <label>De la anul <select id="cmpFrom"></select></label>
+      <label>Până la anul <select id="cmpTo"></select></label>
+      <button class="btn" id="cmpGo" type="button" disabled>Compară</button>
+    </div>
+    <div id="cmpChips" class="chips"></div>
+    <div id="cmpMsg"></div>
+  </div>
+  <div id="cmpOut"></div>
+  <p class="disclaimer">Datele provin din serviciile web publice ANAF și din datele deschise ale Ministerului Finanțelor și ONRC. Pagina este un instrument de analiză preliminară; pentru acte oficiale se folosesc situațiile financiare depuse și certificatul constatator ONRC.</p>
 </section>
 
 <!-- ================= SECTOR ================= -->
@@ -286,5 +310,6 @@
 <script src="sector.js?v=8"></script>
 <script src="fiscal.js?v=7"></script>
 <script src="masa.js?v=8"></script>
+<script src="compara.js?v=1"></script>
 </body>
 </html>
